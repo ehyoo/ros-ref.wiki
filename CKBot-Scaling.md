@@ -44,8 +44,8 @@ multi_ckbot_joint_trajectory_action_controller:
         constraints:
             goal_time: 1.0
 ```
-Note the addition of a second `position_controller`, and that the (now renamed) `trajectory_action_controller` is unchanged. 
-
+This was renamed to `two_ckbot_controller.yaml`. Note the addition of a second `position_controller`, and that the (now renamed) `trajectory_action_controller` is unchanged.  
+The next change comes with the `start_controller.launch` file, renamed to `two_start_controller.launch`.  
 ```
 <launch>
   <rosparam file="$(find ckbot_controllers)/two_ckbot_controller.yaml" command="load"/>
@@ -65,6 +65,28 @@ Note the addition of a second `position_controller`, and that the (now renamed) 
               two_ckbot_position_controller"
         output="screen"/>
 </launch>
+
 ```
-Note the 
+Note how with the addition of another CKBot that we simply append more arguments to the nodes.  
+At this point, the node list should look like this:  
+'''
+/diagnostics
+/motor_states/port_0
+/multi_ckbot_joint_trajectory_action_controller/command
+/multi_ckbot_joint_trajectory_action_controller/follow_joint_trajectory/cancel
+/multi_ckbot_joint_trajectory_action_controller/follow_joint_trajectory/feedback
+/multi_ckbot_joint_trajectory_action_controller/follow_joint_trajectory/goal
+/multi_ckbot_joint_trajectory_action_controller/follow_joint_trajectory/result
+/multi_ckbot_joint_trajectory_action_controller/follow_joint_trajectory/status
+/multi_ckbot_joint_trajectory_action_controller/state
+/one_ckbot_position_controller/state
+/one_ckbot_position_controller/state
+/rosout
+/rosout_agg
+/two_ckbot_position_controller/command
+/two_ckbot_position_controller/state
+'''
+And you should be able to make the CKBots move by publishing to the `/one_ckbot_position_controller/state' or '/two_ckbot_position_controller/state' as per Jun's tutorial.  
+
+##Step 2:  
 
