@@ -310,5 +310,8 @@ With changing the URDF, I simply duplicated the given URDF code and shifted it s
 </robot>
 ```
 Note the name changes with the duplicated CKBot.  
-Setup with MoveIt!'s GUI should be straightforward- just 
+Setup with MoveIt!'s GUI should be straightforward- just be sure to take into consideration the second planning group for the second CKBot. 
+
+##Step 3:  
+
 
