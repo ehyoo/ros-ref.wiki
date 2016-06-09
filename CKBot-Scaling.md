@@ -68,7 +68,7 @@ The next change comes with the `start_controller.launch` file, renamed to `two_s
 
 ```
 Note how with the addition of another CKBot that we simply append more arguments to the nodes.  
-At this point, the node list should look like this:  
+At this point, the topic list should look like this:  
 ```
 /diagnostics
 /motor_states/port_0
@@ -89,4 +89,225 @@ At this point, the node list should look like this:
 And you should be able to make the CKBots move by publishing to the `/one_ckbot_position_controller/state` or `/two_ckbot_position_controller/state` as per Jun's tutorial.  
 
 ##Step 2:  
+With changing the URDF, I simply duplicated the given URDF code and shifted it slightly and changed the colour of the connector.  
+```
+<?xml version="1.0"?>
+<robot name="two_ckbot">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.272 0.2634 0.0913"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.04565"/>
+      <!--The z-coord is the half of the box height.-->
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.272 0.2634 0.0913"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.04565"/>
+      <!--The z-coord is the half of the box height.-->
+    </collision>
+  </link>
+
+  <link name="connector_1">
+    <visual>
+      <geometry>
+        <cylinder length="0.00588" radius="0.03"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.00294"/>
+      <material name="red">
+        <color rgba="0.8 0.0 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.00588" radius="0.03"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.00294"/>
+    </collision>
+  </link>
+
+  <joint name="base_to_connector_1" type="fixed">
+    <parent link="base_link"/>
+    <child link="connector_1"/>
+    <origin xyz="0.1072 0.0 0.0913"/>
+    <!--The z-coord is the height of the manipulator base.-->
+  </joint>
+
+  <link name="bar">
+    <visual>
+      <geometry>
+        <cylinder length="0.0576" radius="0.02"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0288"/>
+      <material name="orange">
+        <color rgba="0.8 0.4 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.0576" radius="0.02"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0288"/>
+    </collision>
+  </link>
+
+  <joint name="connector_1_to_bar" type="fixed">
+    <parent link="connector_1"/>
+    <child link="bar"/>
+    <origin xyz="0.0 0.0 0.00588"/>
+    <!--The z-coord is the height of the connector.-->
+  </joint>
+
+  <link name="rotor">
+    <visual>
+      <geometry>
+        <cylinder length="0.067" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="1.57079633 0.0 0.0"/>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.067" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="1.57079633 0.0 0.0"/>
+    </collision>
+  </link>
+
+  <joint name="ubar_1" type="revolute">
+    <parent link="bar"/>
+    <child link="rotor"/>
+    <origin xyz="0.0 0.0 0.0576"/>
+    <!--The z-coord is the height of mid_ub_btm.-->
+    <axis xyz="0 1 0"/>
+    <limit effort="1.0" lower="-1.5708" upper="1.5708" velocity="5.0"/>
+  </joint>
+
+  <link name="u_frame">
+    <visual>
+      <geometry>
+        <cylinder length="0.01" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.005"/>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.01" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.005"/>
+    </collision>
+  </link>
+
+  <joint name="rotor_to_u_frame" type="fixed">
+    <parent link="rotor"/>
+    <child link="u_frame"/>
+    <origin xyz="0.0 0.0 0.035"/>
+  </joint>
+
+  <!-- Second ckbot -->
+  <link name="connector_2">
+    <visual>
+      <geometry>
+        <cylinder length="0.00588" radius="0.03"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.00294"/>
+      <material name="blue">
+        <color rgba="0.0 0.0 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.00588" radius="0.03"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.00294"/>
+    </collision>
+  </link>
+
+  <joint name="base_to_connector_2" type="fixed">
+    <parent link="base_link"/>
+    <child link="connector_2"/>
+    <origin xyz="0.1072 0.1 0.0913"/>
+    <!--The z-coord is the height of the manipulator base.-->
+  </joint>
+
+  <link name="bar_2">
+    <visual>
+      <geometry>
+        <cylinder length="0.0576" radius="0.02"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0288"/>
+      <material name="orange">
+        <color rgba="0.8 0.4 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.0576" radius="0.02"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0288"/>
+    </collision>
+  </link>
+
+  <joint name="connector_2_to_bar_2" type="fixed">
+    <parent link="connector_2"/>
+    <child link="bar_2"/>
+    <origin xyz="0.0 0.0 0.00588"/>
+    <!--The z-coord is the height of the connector.-->
+  </joint>
+
+  <link name="rotor_2">
+    <visual>
+      <geometry>
+        <cylinder length="0.067" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="1.57079633 0.0 0.0"/>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.067" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="1.57079633 0.0 0.0"/>
+    </collision>
+  </link>
+
+  <joint name="ubar_2" type="revolute">
+    <parent link="bar_2"/>
+    <child link="rotor_2"/>
+    <origin xyz="0.0 0.0 0.0576"/>
+    <!--The z-coord is the height of mid_ub_btm.-->
+    <axis xyz="0 1 0"/>
+    <limit effort="1.0" lower="-1.5708" upper="1.5708" velocity="5.0"/>
+  </joint>
+
+  <link name="u_frame_2">
+    <visual>
+      <geometry>
+        <cylinder length="0.01" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.005"/>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.01" radius="0.0327"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.005"/>
+    </collision>
+  </link>
+
+  <joint name="rotor_2_to_u_frame_2" type="fixed">
+    <parent link="rotor_2"/>
+    <child link="u_frame_2"/>
+    <origin xyz="0.0 0.0 0.035"/>
+  </joint>
+</robot>
+```
+Note the name changes with the duplicated CKBot.
 
