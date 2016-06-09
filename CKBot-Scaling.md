@@ -69,7 +69,7 @@ The next change comes with the `start_controller.launch` file, renamed to `two_s
 ```
 Note how with the addition of another CKBot that we simply append more arguments to the nodes.  
 At this point, the node list should look like this:  
-'''
+```
 /diagnostics
 /motor_states/port_0
 /multi_ckbot_joint_trajectory_action_controller/command
@@ -85,8 +85,8 @@ At this point, the node list should look like this:
 /rosout_agg
 /two_ckbot_position_controller/command
 /two_ckbot_position_controller/state
-'''
-And you should be able to make the CKBots move by publishing to the `/one_ckbot_position_controller/state' or '/two_ckbot_position_controller/state' as per Jun's tutorial.  
+```
+And you should be able to make the CKBots move by publishing to the `/one_ckbot_position_controller/state` or `/two_ckbot_position_controller/state` as per Jun's tutorial.  
 
 ##Step 2:  
 
