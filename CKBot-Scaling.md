@@ -313,5 +313,46 @@ Note the name changes with the duplicated CKBot.
 Setup with MoveIt!'s GUI should be straightforward- just be sure to take into consideration the second planning group for the second CKBot. 
 
 ##Step 3:  
+Now navigate to the launch directory in the newly created package by the MoveIt! setup. In the directory, edit `two_ckbot_moveit_controller_manager.launch.xml` like so:  
+```
+<launch>
+  <arg name="moveit_controller_manager" default="moveit_simple_controller_manager/MoveItSimpleControllerManager" />
+  <param name="moveit_controller_manager" value="$(arg moveit_controller_manager)"/>
+  <rosparam file="$(find two_ckbot_moveit_config)/config/controllers.yaml"/>
+</launch>
+```
+This should be more or less identical bar the changes in the package names.  
+Moving onwards to the `move_group.launch` file:  
+```
+<include file="$(find two_ckbot_moveit_config)/launch/planning_context.launch">
+  <arg name="load_robot_description" value="true"/>
+</include>
+```
+Once again, identical bar the names.  
+In the `controllers.yaml` file you create in the `config` directory:  
+```
+controller_list:
+ - name: multi_ckbot_joint_trajectory_action_controller
+   action_ns: follow_joint_trajectory
+   type: FollowJointTrajectory
+   default: true
+   joints:
+     - ubar_1
+     - ubar_2
+
+```
+Identical bar the addition of `ubar_2` in the list.  
+Now we have to adjust the `joint_state_publisher` to subscribe to the second topic. 
+Keep the file the same, file name and all, and adjust the subscriber line to match the following:
+
+```
+rospy.Subscriber('/one_ckbot_position_controller/state', JointStateDynamixel, self.controller_state_handler)
+rospy.Subscriber('/two_ckbot_position_controller/state', JointStateDynamixel, self.controller_state_handler)
+```
+And this is where we are.  
+RViz recognizes the CKBots but it doesn't respond to the planning seen in MoveIt!.
+ 
+
+
 
 
